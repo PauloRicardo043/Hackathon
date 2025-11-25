@@ -1,0 +1,611 @@
+/* ================================
+   ESTILOS GERAIS DO SISTEMA
+   ================================ */
+
+:root {
+    --green-main: #1b8c4a;        /* Verde principal da navbar */
+    --green-dark: #116034;
+    --gray-bg:   #f4f5f7;
+    --gray-card: #ffffff;
+    --text-main: #222;
+    --text-muted:#666;
+    --border-soft:#e0e0e0;
+    --accent:    #f9a825;         /* Amarelo para destaques */
+    --radius-card: 10px;
+    --shadow-soft: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--gray-bg);
+    color: var(--text-main);
+}
+
+/* ================================
+   NAVBAR (APARECE EM TODAS AS PÁGINAS)
+   ================================ */
+
+.navbar {
+    background: var(--green-main);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Logo à esquerda */
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar__logo img {
+    /* Imagem de logo (pode ser trocada depois) */
+    width: 50px;
+    border-radius: 20%;
+    object-fit: cover;
+}
+
+.navbar__logo span {
+    font-weight: 700;
+    font-size: 25px;
+
+}
+
+/* Menus + botão login à direita */
+.navbar__right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* 3 links de acesso rápido */
+.navbar__menu {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.navbar__menu a {
+    text-decoration: none;
+    color: #e7f7ed;
+    font-size: 0.95rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar__menu a:hover {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+}
+
+/* Botão de login */
+.navbar__login {
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1px solid #fff;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.navbar__login:hover {
+    background: #fff;
+    color: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+/* Conteúdo principal das páginas */
+.page-wrapper {
+    max-width: 1200px;
+    margin: 1.5rem auto 2.5rem;
+    padding: 0 1rem;
+}
+
+/* Cartão genérico */
+.card {
+    background: var(--gray-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Títulos */
+.section-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* Inputs e selects básicos */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.7rem;
+}
+
+/* Textarea com altura padrão */
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Botões padrão */
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--green-main);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.btn--outline {
+    background: transparent;
+    border: 1px solid var(--green-main);
+    color: var(--green-main);
+}
+
+.btn--outline:hover {
+    background: var(--green-main);
+    color: #fff;
+}
+
+/* Layout de 2 colunas para formulários maiores */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+/* Checkbox/Radio em linha */
+.inline-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.inline-options label {
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* Tabelas simples */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: left;
+}
+
+.table th {
+    background: #f5f5f5;
+    font-weight: 600;
+}
+
+/* ================================
+   TABS (USADO EM LOGIN, ORGANIZADOR, PARTICIPANTE)
+   (Somente HTML + CSS, sem JS)
+   ================================ */
+
+.tabs {
+    margin-top: 1rem;
+}
+
+/* Esconde os radios das abas */
+.tabs input[type="radio"] {
+    display: none;
+}
+
+/* Cabeçalho das abas */
+.tabs__labels {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+/* Cada aba (botão visual) */
+.tabs__labels label {
+    padding: 0.5rem 1rem;
+    border-radius: 999px 999px 0 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Conteúdo das abas */
+.tabs__content {
+    background: #fff;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+/* Por padrão, esconde todos os painéis de conteúdo */
+.tab-panel {
+    display: none;
+    padding: 1.2rem 1.4rem;
+}
+
+/* Estado "ativa" da aba 1 (exemplo genérico) */
+#tab1:checked ~ .tabs__labels label[for="tab1"],
+#tab2:checked ~ .tabs__labels label[for="tab2"],
+#tab3:checked ~ .tabs__labels label[for="tab3"] {
+    background: #fff;
+    color: var(--green-dark);
+    font-weight: 600;
+}
+
+/* Mostra o painel correto de acordo com o radio marcado */
+#tab1:checked ~ .tabs__content #panel1,
+#tab2:checked ~ .tabs__content #panel2,
+#tab3:checked ~ .tabs__content #panel3 {
+    display: block;
+}
+
+/* Reuso de grupos de tabs:
+   Basta mudar os ids/radios (tabA1, tabA2...) em cada página
+   e duplicar esse tipo de regra se quiser 3 abas.
+*/
+
+/* ================================
+   PÁGINA INICIAL – CARROSSEL E LISTA DE EVENTOS
+   ================================ */
+
+.hero-row {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Carrossel de banners (apenas visual, sem JS) */
+.hero-carousel {
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+/* Botões de "voltar" e "avançar" (não funcionam ainda, só protótipo) */
+.hero-carousel__arrow {
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.04);
+    cursor: default; /* futuramente pode virar pointer */
+    font-size: 1.7rem;
+    color: var(--green-dark);
+    user-select: none;
+}
+
+/* Área do banner em si */
+.hero-carousel__banner {
+    flex: 1;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.hero-carousel__image-placeholder {
+    height: 180px;
+    border-radius: 8px;
+    border: 1px dashed var(--border-soft);
+    background: repeating-linear-gradient(
+        45deg,
+        #f9f9f9,
+        #f9f9f9 10px,
+        #f0f0f0 10px,
+        #f0f0f0 20px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Bloco "chamada rápida" ao lado do carrossel */
+.hero-side {
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 1.2rem 1.4rem;
+}
+
+/* Lista de últimos eventos */
+.event-list {
+    margin-top: 0.5rem;
+}
+
+.event-list__item {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 0.9rem;
+}
+
+.event-list__item-title {
+    font-weight: 600;
+}
+
+.event-list__meta {
+    color: var(--text-muted);
+}
+
+/* ================================
+   FORMULÁRIOS ESPECÍFICOS / LAYOUTS
+   ================================ */
+
+/* Formulário centralizado (login/cadastro) */
+.form-auth {
+    max-width: 480px;
+    margin: 1.5rem auto;
+}
+
+/* Cards em grid (ex: dashboard admin) */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+/* "Toast" ilustrativo (somente visual) */
+.toast-demo {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    background: #e7f6ec;
+    border-left: 4px solid var(--green-main);
+    font-size: 0.9rem;
+}
+
+/* Pequeno "badge" de status */
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge--green { background: #e7f6ec; color: var(--green-dark); }
+.badge--orange{ background: #fff4e5; color: #b85c00; }
+.badge--gray  { background: #f0f0f0; color: #555; }
+
+/* Responsividade simples */
+@media (max-width: 800px) {
+    .hero-row {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .navbar__right {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+}
+
+/* ===== MODAIS (ORGANIZADOR, PARTICIPANTE, ETC.) ===== */
+
+/* Estilização do elemento <dialog> (o modal em si) */
+.modal {
+    border: none; /* Remove a borda padrão do dialog */
+    padding: 0;
+    background: transparent; /* O fundo será tratado pelo ::backdrop */
+    max-width: 900px;
+    width: 95%;
+    max-height: 90vh;
+    overflow: visible; /* Permite que a sombra do card apareça */
+    /* Adicionando margem automática para ajudar na centralização em alguns navegadores */
+    margin: auto;
+}
+
+/* Fundo escuro de tela cheia (backdrop) */
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Conteúdo da janela (card centralizado) */
+.modal > .card {
+    /* O card já tem a estilização de fundo e sombra */
+    max-width: 100%; /* O dialog já limita a largura */
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Botão X no canto superior direito da janela */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    background: var(--gray-bg); /* Fundo suave para o botão */
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; /* Botão circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.modal-close:hover {
+    background: #e0e0e0;
+    color: var(--text-main);
+}
+
+/* Ícones de ação na lista de eventos (editar, visualizar, cancelar) */
+.btn-icon {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+
+/* ===== Multi-select customizado de cursos ===== */
+
+.multi-select-wrapper {
+    margin-bottom: 1rem;
+    position: relative;          /* permite posicionar o dropdown absoluto */
+    max-width: 420px;            /* opcional: deixa a área mais estreita */
+}
+
+/* Label de "Cursos que podem participar" em linha própria */
+.multi-select-wrapper > label {
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+/* Botão que imita o <select> */
+.custom-multiselect__button {
+    width: 100%;
+    display: block;
+    text-align: left;
+    padding: 0.6rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.custom-multiselect__button::after {
+    content: "▾";
+    float: right;
+    opacity: 0.6;
+}
+
+/* Dropdown com os cursos (fica escondido até clicar) */
+.custom-multiselect__dropdown {
+    display: none;               /* inicia escondido */
+    position: absolute;          /* fica "flutuando" embaixo do botão */
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+
+    margin-top: 0;
+    padding: 0.6rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    background: #fff;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-soft);
+    z-index: 20;
+}
+
+/* Quando abrir (via JS) */
+.custom-multiselect__dropdown.is-open {
+    display: block;
+}
+
+/* Cada opção de curso em uma linha */
+.custom-multiselect__dropdown label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Área onde aparecem os cursos selecionados (chips) */
+.custom-multiselect__selected {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+/* Chip individual de curso selecionado */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #e7f6ec;
+    color: var(--green-dark);
+    font-size: 0.8rem;
+    border: 1px solid #c4e7d3;
+}
+
+.chip__remove {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+    padding: 0;
+}
